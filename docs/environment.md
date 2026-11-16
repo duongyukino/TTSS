@@ -11,3 +11,12 @@
 - Cờ tối ưu: -O3 -march=native -fopenmp
 - Công cụ: CMake [3.29.2], OpenMP (Hỗ trợ sẵn bởi GCC)
 - Ngày ghi: 15/11/2026
+## Máy của Ha Van Duong
+- CPU: Apple M4, 10 nhân vật lý / 10 luồng (4 nhân P + 6 nhân E)
+- Cache (theo sysctl): L1d 64 KiB, L2 4 MiB
+- RAM: 16 GiB
+- Hệ điều hành: macOS 27.0.1 (26A434)
+- Compiler: g++-16 (Homebrew GCC 16.2.0)
+- Cờ tối ưu: -O3 -fopenmp
+- Công cụ: CMake [4.5.0]
+- Ngày ghi: 15/11/2026
