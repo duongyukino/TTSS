@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+project(ParallelSieveDot CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+# Cùng một bộ cờ cho mọi phiên bản để so sánh công bằng.
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+
+option(USE_NATIVE_ARCH "Thêm -march=native" OFF)
+if(USE_NATIVE_ARCH)
+  add_compile_options(-march=native)
+endif()
+
+find_package(OpenMP REQUIRED)
+
+include_directories(${CMAKE_SOURCE_DIR}/src)
+
+# Khi có cài đặt, thêm file .cpp vào danh sách bên dưới.
+add_executable(dot_bench src/dot/dot_main.cpp)
+target_link_libraries(dot_bench PRIVATE OpenMP::OpenMP_CXX)
+
+add_executable(sieve_bench src/sieve/sieve_main.cpp)
+target_link_libraries(sieve_bench PRIVATE OpenMP::OpenMP_CXX)
