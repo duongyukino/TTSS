@@ -81,7 +81,7 @@ int main() {
         cout << "PASS test_3: ket_qua_3 = " << ket_qua_3 << "\n";
     }
 
-    // Kich ban 3b (ca bien): n = 0 -> dap an 0.0
+    // Kich ban 3b (TH bien): n = 0 -> dap an 0.0
     vector<double> a_empty;
     vector<double> b_empty;
 
