@@ -26,3 +26,7 @@ target_link_libraries(dot_bench PRIVATE OpenMP::OpenMP_CXX)
 
 add_executable(sieve_bench src/sieve/sieve_main.cpp)
 target_link_libraries(sieve_bench PRIVATE OpenMP::OpenMP_CXX)
+
+enable_testing()
+add_executable(test_dot tests/test_dot.cpp src/dot/seq/dot_seq.cpp)
+add_test(NAME test_dot COMMAND test_dot)
