@@ -24,16 +24,16 @@ int main() {
     const std::uint64_t segs[] = {1, 3, 7, 64, 100, 1024, 4097, 32768, 1u << 20};
 
     for (auto& k : known) {
-        check("basic", k.n, 0, sieve_basic(k.n), k.pi);
+        check("basic", k.n, 0, sang_co_ban(k.n), k.pi);
         for (std::uint64_t s : segs)
-            check("segmented", k.n, s, sieve_segmented(k.n, s), k.pi);
+            check("segmented", k.n, s, sang_phan_doan(k.n, s), k.pi);
     }
 
     // So khớp S0 và S1 với mọi N nhỏ (biên segment, N chẵn/lẻ, bình phương nguyên tố).
     for (std::uint64_t n = 0; n <= 3000; ++n) {
-        std::uint64_t ref = sieve_basic(n);
+        std::uint64_t ref = sang_co_ban(n);
         for (std::uint64_t s : segs)
-            check("seg-vs-basic", n, s, sieve_segmented(n, s), ref);
+            check("seg-vs-basic", n, s, sang_phan_doan(n, s), ref);
     }
 
     if (failures == 0) std::printf("test_sieve: ALL PASSED\n");

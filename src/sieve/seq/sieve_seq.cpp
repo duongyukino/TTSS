@@ -3,69 +3,71 @@
 #include <cmath>
 #include <vector>
 
-// Sàng các số nguyên tố <= limit (dùng cho số nguyên tố cơ sở).
-static std::vector<std::uint32_t> small_primes(std::uint64_t limit) {
-    std::vector<std::uint32_t> primes;
-    if (limit < 2) return primes;
-    std::vector<unsigned char> comp(limit + 1, 0);
-    for (std::uint64_t i = 2; i <= limit; ++i) {
-        if (!comp[i]) {
-            primes.push_back(static_cast<std::uint32_t>(i));
-            for (std::uint64_t j = i * i; j <= limit; j += i) comp[j] = 1;
+using namespace std;
+
+// Sàng các số nguyên tố <= gioi_han (dùng cho số nguyên tố cơ sở).
+static vector<uint32_t> sang_so_nguyen_to_co_so(uint64_t gioi_han) {
+    vector<uint32_t> cac_so_nt;
+    if (gioi_han < 2) return cac_so_nt;
+    vector<unsigned char> la_hop_so(gioi_han + 1, 0);
+    for (uint64_t i = 2; i <= gioi_han; ++i) {
+        if (!la_hop_so[i]) {
+            cac_so_nt.push_back(static_cast<uint32_t>(i));
+            for (uint64_t j = i * i; j <= gioi_han; j += i) la_hop_so[j] = 1;
         }
     }
-    return primes;
+    return cac_so_nt;
 }
 
 // S0: sàng Eratosthenes cơ sở, mảng byte [0..N].
-std::uint64_t sieve_basic(std::uint64_t N) {
+uint64_t sang_co_ban(uint64_t N) {
     if (N < 2) return 0;
-    std::vector<unsigned char> comp(N + 1, 0);
-    std::uint64_t count = 0;
-    for (std::uint64_t i = 2; i <= N; ++i) {
-        if (!comp[i]) {
-            ++count;
-            for (std::uint64_t j = i * i; j <= N; j += i) comp[j] = 1;
+    vector<unsigned char> la_hop_so(N + 1, 0);
+    uint64_t dem = 0;
+    for (uint64_t i = 2; i <= N; ++i) {
+        if (!la_hop_so[i]) {
+            ++dem;
+            for (uint64_t j = i * i; j <= N; j += i) la_hop_so[j] = 1;
         }
     }
-    return count;
+    return dem;
 }
 
 // S1: sàng phân đoạn, chỉ lưu số lẻ. Chỉ số idx ứng với số lẻ 2*idx+1.
-std::uint64_t sieve_segmented(std::uint64_t N, std::uint64_t segment_bytes) {
+uint64_t sang_phan_doan(uint64_t N, uint64_t byte_moi_doan) {
     if (N < 2) return 0;
-    std::uint64_t count = 1;               // số nguyên tố 2
-    if (N < 3) return count;
+    uint64_t dem = 1;                      // số nguyên tố 2
+    if (N < 3) return dem;
 
-    std::uint64_t sq = static_cast<std::uint64_t>(std::sqrt(static_cast<long double>(N)));
-    while (sq * sq > N) --sq;
-    while ((sq + 1) * (sq + 1) <= N) ++sq;
-    std::vector<std::uint32_t> primes = small_primes(sq);   // gồm cả 2, bỏ qua khi sàng lẻ
+    uint64_t can_n = static_cast<uint64_t>(sqrt(static_cast<long double>(N)));
+    while (can_n * can_n > N) --can_n;
+    while ((can_n + 1) * (can_n + 1) <= N) ++can_n;
+    vector<uint32_t> cac_so_nt = sang_so_nguyen_to_co_so(can_n);  // gồm cả 2, bỏ qua khi sàng lẻ
 
-    const std::uint64_t seg = std::max<std::uint64_t>(segment_bytes, 1);
-    const std::uint64_t last_idx = (N - 1) / 2;             // idx lớn nhất, số 2*idx+1 <= N
-    std::vector<unsigned char> block(seg);
+    const uint64_t kich_thuoc_doan = max<uint64_t>(byte_moi_doan, 1);
+    const uint64_t chi_so_cuoi = (N - 1) / 2;               // idx lớn nhất, số 2*idx+1 <= N
+    vector<unsigned char> khoi(kich_thuoc_doan);
 
-    for (std::uint64_t lo = 1; lo <= last_idx; lo += seg) {
-        std::uint64_t hi = std::min(lo + seg - 1, last_idx);
-        std::uint64_t len = hi - lo + 1;
-        std::fill(block.begin(), block.begin() + len, 0);
+    for (uint64_t thap = 1; thap <= chi_so_cuoi; thap += kich_thuoc_doan) {
+        uint64_t cao = min(thap + kich_thuoc_doan - 1, chi_so_cuoi);
+        uint64_t do_dai = cao - thap + 1;
+        fill(khoi.begin(), khoi.begin() + do_dai, 0);
 
-        for (std::uint32_t p : primes) {
+        for (uint32_t p : cac_so_nt) {
             if (p == 2) continue;
-            std::uint64_t pp = static_cast<std::uint64_t>(p) * p;
-            if (pp > 2 * hi + 1) break;
-            std::uint64_t first = (pp - 1) / 2;             // chỉ số của p*p
-            std::uint64_t start;
-            if (first >= lo) {
-                start = first;
+            uint64_t p_binh_phuong = static_cast<uint64_t>(p) * p;
+            if (p_binh_phuong > 2 * cao + 1) break;
+            uint64_t chi_so_dau = (p_binh_phuong - 1) / 2;  // chỉ số của p*p
+            uint64_t bat_dau;
+            if (chi_so_dau >= thap) {
+                bat_dau = chi_so_dau;
             } else {
-                std::uint64_t r = (lo - first) % p;         // bước nhảy giữa các bội lẻ là p
-                start = (r == 0) ? lo : lo + (p - r);
+                uint64_t du = (thap - chi_so_dau) % p;      // bước nhảy giữa các bội lẻ là p
+                bat_dau = (du == 0) ? thap : thap + (p - du);
             }
-            for (std::uint64_t j = start; j <= hi; j += p) block[j - lo] = 1;
+            for (uint64_t j = bat_dau; j <= cao; j += p) khoi[j - thap] = 1;
         }
-        for (std::uint64_t k = 0; k < len; ++k) count += (block[k] == 0);
+        for (uint64_t k = 0; k < do_dai; ++k) dem += (khoi[k] == 0);
     }
-    return count;
+    return dem;
 }
