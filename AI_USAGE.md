@@ -36,7 +36,7 @@
 - Kiểm chứng: Đã rà soát lại khớp với khai báo trong src/dot/seq/dot_seq.hpp (sẽ biên dịch và chạy ctest sau khi hoàn thành test_dot.cpp)
 - Commit/issue liên quan: feat/dot-seq
 
-ba### 4
+### 4
 - Thời gian: 03/12/2026
 - Người sử dụng: Vo Xuan Tung
 - Công cụ/mô hình: Antigravity (Gemini)
