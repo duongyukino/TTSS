@@ -2,7 +2,7 @@
 #include <cstdint>
 
 // S0: sàng Eratosthenes cơ sở, trả về pi(N) = số nguyên tố <= N.
-std::uint64_t sieve_basic(std::uint64_t N);
+std::uint64_t sang_co_ban(std::uint64_t N);
 
-// S1: sàng phân đoạn tuần tự, segment_bytes là kích thước segment (byte).
-std::uint64_t sieve_segmented(std::uint64_t N, std::uint64_t segment_bytes);
+// S1: sàng phân đoạn tuần tự, byte_moi_doan là kích thước segment (byte).
+std::uint64_t sang_phan_doan(std::uint64_t N, std::uint64_t byte_moi_doan);
