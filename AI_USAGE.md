@@ -58,7 +58,7 @@
 - Kiểm chứng: [điền sau khi chạy: ctest, π(10^7)=664579, thử thêm kích thước segment lạ; bạn cùng nhóm chạy ctest trên MSYS2]
 - Commit/issue liên quan: [điền sau khi tạo PR feat/sieve-seq]
 
-### 2
+### 6
 - Thời gian: 30/11/2026
 - Người sử dụng: Vo Xuan Tung
 - Công cụ/mô hình: Antigravity (Gemini)
@@ -70,7 +70,7 @@
 - Kiểm chứng: Biên dịch và chạy thử dot_bench.exe, sieve_bench.exe trên MSYS2 UCRT64 (g++ 14.2.0, OpenMP 4.5)
 - Commit/issue liên quan: feat/dot-seq
 
-### 3
+### 7
 - Thời gian: 03/12/2026
 - Người sử dụng: Vo Xuan Tung
 - Công cụ/mô hình: Antigravity (Gemini)
@@ -82,7 +82,7 @@
 - Kiểm chứng: Đã rà soát lại khớp với khai báo trong src/dot/seq/dot_seq.hpp (sẽ biên dịch và chạy ctest sau khi hoàn thành test_dot.cpp)
 - Commit/issue liên quan: feat/dot-seq
 
-### 4
+### 8
 - Thời gian: 03/12/2026
 - Người sử dụng: Vo Xuan Tung
 - Công cụ/mô hình: Antigravity (Gemini)
@@ -94,7 +94,7 @@
 - Kiểm chứng: Biên dịch thành công bằng bash scripts/build.sh và chạy ./build/test_dot.exe trên MSYS2 UCRT64 ra đúng kết quả 100
 - Commit/issue liên quan: feat/dot-seq
 
-### 5
+### 9
 - Thời gian: 06/12/2026
 - Người sử dụng: Vo Xuan Tung
 - Công cụ/mô hình: Antigravity (Gemini)
@@ -105,6 +105,66 @@
 - Chỉnh sửa của nhóm: Tự sửa dot_seq_kahan, tự hoàn thiện đủ 6 kịch bản (test_1 đến test_5, gồm ca biên n = 0) trong tests/test_dot.cpp và chạy kiểm thử
 - Kiểm chứng: Biên dịch bằng bash scripts/build.sh, chạy ./build/test_dot.exe (pass tất cả kịch bản) và ctest --test-dir build --output-on-failure (pass 100%) trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0)
 - Commit/issue liên quan: feat/dot-seq
+
+### 10
+- Thời gian: 11/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Xử lý xung đột (merge conflict) ở CMakeLists.txt trên PR #26 (feat/sieve-seq) và kiểm tra quy trình Approve/Merge PR trên GitHub
+- Prompt hoặc tóm tắt prompt: Gửi ảnh conflict ở CMakeLists.txt của PR #26 hỏi cách xử lý, sau đó hỏi cách review, approve và merge PR đúng quy ước nhóm
+- Kết quả: Giải thích nguyên nhân conflict (cả test_dot và test_sieve cùng thêm cuối CMakeLists.txt), hướng dẫn chọn Accept both changes, kéo nhánh về test ctest trên MSYS2 UCRT64 rồi Approve qua mục Review changes và Merge bằng Create a merge commit
+- Phần đã sử dụng: Hướng dẫn xử lý conflict và các bước test/review/approve PR #26
+- Chỉnh sửa của nhóm: Tự thao tác giải quyết conflict, kéo nhánh feat/sieve-seq về chạy build/test và thực hiện Approve + Merge trên GitHub
+- Kiểm chứng: Biên dịch và chạy ctest trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) pass 100% cả test_sieve và test_dot; PR #26 đã merge sạch vào main
+- Commit/issue liên quan: PR #26 (feat/sieve-seq)
+
+### 11
+- Thời gian: 11/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Thiết kế kiến trúc sàng số nguyên tố song song (P1, P2, P3) theo PCAM, rà soát header sieve_par.hpp và phần khởi tạo sieve_par.cpp
+- Prompt hoặc tóm tắt prompt: Gửi yêu cầu Issue nhánh feat/sieve-par, hỏi mối liên hệ giữa thiết kế P1-P3 với quy trình PCAM, nhờ kiểm tra sieve_par.hpp, hỏi phân biệt LichOmp với const LichOmp&, và hỏi về việc dùng lại hàm sang_so_nguyen_to_co_so cùng hàm can_bac_hai_nguyen trong sieve_par.cpp
+- Kết quả: Giải thích ánh xạ 4 bước PCAM vào P1/P2/P3, hướng dẫn bổ sung khai báo sang_phan_doan_song_song vào sieve_par.hpp, giải thích truyền tham trị vs tham chiếu hằng cho struct nhỏ, từ khóa static tránh trùng ký hiệu và 2 vòng while chỉnh sai số sqrt
+- Phần đã sử dụng: Góp ý hoàn thiện chữ ký hàm trong src/sieve/par/sieve_par.hpp, kiến thức về OpenMP cơ bản và hàm phụ static cho bước sàng cơ sở
+- Chỉnh sửa của nhóm: Tự tạo nhánh feat/sieve-par, tự thiết kế và chỉnh sửa src/sieve/par/sieve_par.hpp và bắt đầu viết src/sieve/par/sieve_par.cpp
+- Kiểm chứng: Đối chiếu chữ ký và logic với yêu cầu Issue và bản tuần tự src/sieve/seq/sieve_seq.cpp (sẽ biên dịch và kiểm thử ctest sau khi hoàn tất P1, P2, P3)
+- Commit/issue liên quan: feat/sieve-par
+
+### 12
+- Thời gian: 11/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Review từng phần cài đặt doc_lich, mo_ta_lich, P1 (sang_co_ban_song_song) và P2/P3 (sang_phan_doan_song_song) trong src/sieve/par/sieve_par.cpp và rà soát race condition
+- Prompt hoặc tóm tắt prompt: Gửi các phần code vừa viết trong sieve_par.cpp nhờ kiểm tra lỗi chữ ký hàm, ranh giới chia khối, race condition và hỏi các việc còn lại theo Issue feat/sieve-par
+- Kết quả: Phát hiện lỗi không khớp chữ ký mo_ta_lich(const LichOmp&) với sieve_par.hpp, xác nhận tính an toàn không race condition của P1 (khối rời [thap, cao)) và P2/P3 (bộ đệm riêng theo thread, schedule(runtime), reduction(+:dem))
+- Phần đã sử dụng: Góp ý sửa chữ ký mo_ta_lich và hướng dẫn cấu trúc vòng lặp segment với bộ đệm riêng cho từng thread
+- Chỉnh sửa của nhóm: Tự sửa chữ ký mo_ta_lich và tự hoàn thiện toàn bộ P1, P2, P3 trong src/sieve/par/sieve_par.cpp
+- Kiểm chứng: Biên dịch thành công thư viện libsieve_par.a trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) không có lỗi hay cảnh báo
+- Commit/issue liên quan: feat/sieve-par
+
+### 13
+- Thời gian: 11/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Cấu hình CMakeLists.txt cho thư viện sieve_par, review src/sieve/sieve_main.cpp hỗ trợ --threads/--segment/--schedule và phân biệt phạm vi Issue feat/sieve-par với feat/sieve-bench
+- Prompt hoặc tóm tắt prompt: Nhờ hỗ trợ sửa CMakeLists.txt nối sieve_par vào sieve_bench và test_sieve, gửi mã nguồn sieve_main.cpp nhờ kiểm tra, hỏi ý nghĩa kết quả chạy thử 5 lệnh sieve_bench.exe và hỏi sự khác nhau giữa Issue feat/sieve-bench với feat/sieve-par
+- Kết quả: Chỉnh sửa CMakeLists.txt (thêm target sieve_par link OpenMP::OpenMP_CXX và ghép vào sieve_bench, test_sieve), xác nhận sieve_main.cpp đúng logic và đổi dấu phẩy CSV, giải thích chi phí khởi tạo thread (warm-up) và tách bạch phạm vi 2 Issue
+- Phần đã sử dụng: Chỉnh sửa trực tiếp trên CMakeLists.txt và góp ý rà soát sieve_main.cpp
+- Chỉnh sửa của nhóm: Tự lưu sieve_main.cpp, build và chạy kiểm thử 5 cấu hình (s1, p1, p2, p3 dynamic,4, p3 guided) trên MSYS2 UCRT64
+- Kiểm chứng: Tất cả 5 cấu hình trên N = 10^6 đều trả về đúng pi(10^6) = 78498 và đúng định dạng CSV trên MSYS2 UCRT64 (g++ 14.2.0)
+- Commit/issue liên quan: feat/sieve-par
+
+### 14
+- Thời gian: 11/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Bổ sung bộ kiểm thử tự động cho các bản song song (P1, P2, P3, doc_lich và rà race condition) vào tests/test_sieve.cpp
+- Prompt hoặc tóm tắt prompt: Hỏi các nội dung cần kiểm thử cho phần song song trong tests/test_sieve.cpp và nhờ bổ sung trực tiếp các bài test song song vào file
+- Kết quả: Bổ sung vào tests/test_sieve.cpp các nhóm test: test_doc_lich(), đối chiếu P1/P2/P3 với pi(N) chuẩn tới 10^7 trên 1/2/4/8 threads và nhiều segment/lịch, so khớp với sieve_seq trên N = 0..200, và lặp 10 lần ở N = 10^6 trên 2/4/8 threads để rà race condition
+- Phần đã sử dụng: Toàn bộ phần test song song bổ sung vào tests/test_sieve.cpp (giữ nguyên toàn bộ test tuần tự ban đầu)
+- Chỉnh sửa của nhóm: Tự biên dịch và chạy toàn bộ bộ kiểm thử bằng CTest trên máy Windows
+- Kiểm chứng: bash scripts/build.sh và ctest --test-dir build --output-on-failure trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) đạt 100% tests passed (2/2: test_sieve 8.68s, test_dot 0.05s)
+- Commit/issue liên quan: feat/sieve-par
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
