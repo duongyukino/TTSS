@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "macOS",
+            "compilerPath": "/opt/homebrew/bin/g++-16",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "/opt/homebrew/Cellar/gcc/16.2.0/lib/gcc/current/gcc/aarch64-apple-darwin25/16/include"
+            ]
+        }
+    ],
+    "version": 4
+}
