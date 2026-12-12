@@ -178,5 +178,29 @@
 - Kiểm chứng: Trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) với N = 10^7, cả s0 (~0.063s), s1 (~0.0040s), p2 4 threads (~0.0019s) đều in đúng 10 cột CSV và count = 664579; ctest pass 100% (2/2)
 - Commit/issue liên quan: feat/sieve-bench
 
+### 16
+- Thời gian: 12/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Thiết kế và viết script chạy thí nghiệm tự động scripts/run_sieve.sh (Issue #16 phần Sàng và khảo sát kích thước segment Issue #19), kiểm tra tính hợp lệ của file CSV thực nghiệm
+- Prompt hoặc tóm tắt prompt: Gửi danh sách Issue #14–#19 nhờ xác định lộ trình và yêu cầu viết scripts/run_sieve.sh tự động quét thuật toán, kích thước N, kích thước segment, schedule và số thread rồi xuất CSV vào results/sieve/raw/
+- Kết quả: File scripts/run_sieve.sh hỗ trợ cả Windows MSYS2 (3 cỡ N tới 5e8 an toàn cho 8 GB RAM, threads 1/2/4/8) và macOS M4 (tới 10^9, threads 1/2/4/6/8/10), quét 12 mốc segment 8 KiB–16 MiB, chống chạy trùng cấu hình, có chế độ --quick
+- Phần đã sử dụng: Toàn bộ scripts/run_sieve.sh
+- Chỉnh sửa của nhóm: Tạo nhánh feat/sieve-scripts, tự chạy kiểm tra --quick, sau đó tắt ứng dụng nền (VS Code, trình duyệt) và chạy đo thực tế đầy đủ trên máy Windows i5-1135G7 (MSYS2 UCRT64)
+- Kiểm chứng: Sinh thành công results/sieve/raw/sieve_win-i5_20261212_165227.csv gồm 475 dòng (95 cấu hình x 5 lần), 0 dòng sai count (pi(10^7)=664579, pi(10^8)=5761455, pi(5e8)=26355867); thấy rõ điểm tối ưu 48 KB khớp L1d của i5-1135G7
+- Commit/issue liên quan: Issue #16, Issue #19 (feat/sieve-scripts)
+
+### 17
+- Thời gian: 12/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Chuẩn hóa yêu cầu đầu vào/đầu ra cho scripts/analyze.py (Issue #17) và scripts/plot.py (Issue #18, #19), đối chiếu kiểm chứng 5 nhận xét phản biện trên số liệu thật, và khắc phục sai lệch đo 5 lịch / cờ biên dịch
+- Prompt hoặc tóm tắt prompt: Hỏi danh sách file cần đọc để triển khai analyze.py và plot.py trên dữ liệu máy Windows; sau khi hoàn thiện scripts/analyze.py, scripts/plot.py và sinh biểu đồ thì gửi 5 nhận xét phản biện (nhiễu đo lịch 4 thread, lý do 32x của s1, mốc 48 KB vs 32 KiB, bão hòa p1, lệch cờ -march=native) nhờ kiểm tra lại trên số liệu và chỉnh lại script đo xen kẽ
+- Kết quả: Tài liệu tóm tắt yêu cầu đầu vào/đầu ra cho analyze.py và plot.py; bảng đối chiếu xác nhận cả 5 nhận xét kỹ thuật khớp số liệu thật; sửa cờ -O3 -fopenmp trong docs/environment.md và bổ sung hàm run_sched_interleaved (đo xen kẽ 5 lịch, chống trùng cấu hình) trong scripts/run_sieve.sh
+- Phần đã sử dụng: Bản tóm tắt yêu cầu đầu vào/đầu ra, nhận xét đối chiếu số liệu, chỉnh sửa docs/environment.md và phần nâng cấp đo xen kẽ trong scripts/run_sieve.sh
+- Chỉnh sửa của nhóm: Tự triển khai và tích hợp scripts/analyze.py, scripts/plot.py, chạy tạo bảng tổng hợp và 4 cặp biểu đồ PDF/PNG; tự đánh giá chất lượng biểu đồ để phát hiện 5 vấn đề kỹ thuật và lỗi trùng run; trực tiếp chạy lại bộ đo xen kẽ trên Windows i5-1135G7
+- Kiểm chứng: Chạy python scripts/analyze.py --self-test (pass toàn bộ công thức), đối chiếu trực tiếp kết quả trong results/summary/sieve_win-i5_summary.csv và kiểm tra 8 file biểu đồ PDF/PNG trong results/figures/; xác nhận bản đo xen kẽ loại bỏ hiện tượng nhảy 21 ms ở dynamic:1 và dynamic:16
+- Commit/issue liên quan: Issue #17, Issue #18, Issue #19 (feat/sieve-scripts)
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
