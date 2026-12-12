@@ -1,4 +1,5 @@
 #include "sieve/seq/sieve_seq.hpp"
+#include "common/timer.hpp"
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -20,9 +21,17 @@ static vector<uint32_t> sang_so_nguyen_to_co_so(uint64_t gioi_han) {
 }
 
 // S0: sàng Eratosthenes cơ sở, mảng byte [0..N].
-uint64_t sang_co_ban(uint64_t N) {
-    if (N < 2) return 0;
+uint64_t sang_co_ban(uint64_t N, double* t_init, double* t_compute) {
+    if (N < 2) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return 0;
+    }
+    Timer dong_ho;
     vector<unsigned char> la_hop_so(N + 1, 0);
+    const double init_s = dong_ho.seconds();
+
+    dong_ho.reset();
     uint64_t dem = 0;
     for (uint64_t i = 2; i <= N; ++i) {
         if (!la_hop_so[i]) {
@@ -30,15 +39,28 @@ uint64_t sang_co_ban(uint64_t N) {
             for (uint64_t j = i * i; j <= N; j += i) la_hop_so[j] = 1;
         }
     }
+    const double comp_s = dong_ho.seconds();
+    if (t_init) *t_init = init_s;
+    if (t_compute) *t_compute = comp_s;
     return dem;
 }
 
 // S1: sàng phân đoạn, chỉ lưu số lẻ. Chỉ số idx ứng với số lẻ 2*idx+1.
-uint64_t sang_phan_doan(uint64_t N, uint64_t byte_moi_doan) {
-    if (N < 2) return 0;
+uint64_t sang_phan_doan(uint64_t N, uint64_t byte_moi_doan,
+                        double* t_init, double* t_compute) {
+    if (N < 2) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return 0;
+    }
     uint64_t dem = 1;                      // số nguyên tố 2
-    if (N < 3) return dem;
+    if (N < 3) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return dem;
+    }
 
+    Timer dong_ho;
     uint64_t can_n = static_cast<uint64_t>(sqrt(static_cast<long double>(N)));
     while (can_n * can_n > N) --can_n;
     while ((can_n + 1) * (can_n + 1) <= N) ++can_n;
@@ -47,7 +69,9 @@ uint64_t sang_phan_doan(uint64_t N, uint64_t byte_moi_doan) {
     const uint64_t kich_thuoc_doan = max<uint64_t>(byte_moi_doan, 1);
     const uint64_t chi_so_cuoi = (N - 1) / 2;               // idx lớn nhất, số 2*idx+1 <= N
     vector<unsigned char> khoi(kich_thuoc_doan);
+    const double init_s = dong_ho.seconds();
 
+    dong_ho.reset();
     for (uint64_t thap = 1; thap <= chi_so_cuoi; thap += kich_thuoc_doan) {
         uint64_t cao = min(thap + kich_thuoc_doan - 1, chi_so_cuoi);
         uint64_t do_dai = cao - thap + 1;
@@ -69,5 +93,8 @@ uint64_t sang_phan_doan(uint64_t N, uint64_t byte_moi_doan) {
         }
         for (uint64_t k = 0; k < do_dai; ++k) dem += (khoi[k] == 0);
     }
+    const double comp_s = dong_ho.seconds();
+    if (t_init) *t_init = init_s;
+    if (t_compute) *t_compute = comp_s;
     return dem;
 }

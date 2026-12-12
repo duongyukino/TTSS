@@ -1,5 +1,6 @@
 
 #include "sieve/par/sieve_par.hpp"
+#include "common/timer.hpp"
 #include <omp.h>
 #include <algorithm>
 #include <cmath>
@@ -65,9 +66,15 @@ string mo_ta_lich(LichOmp lich) {
 }
 
 // P1: sàng cơ sở song song, chia mảng [2, ..., N] thành các khối liền nhau
-uint64_t sang_co_ban_song_song(uint64_t N, int so_luong_thread) {
-    if (N < 2) return 0;
+uint64_t sang_co_ban_song_song(uint64_t N, int so_luong_thread,
+                               double* t_init, double* t_compute) {
+    if (N < 2) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return 0;
+    }
 
+    Timer dong_ho;
     const uint64_t can_n = can_bac_hai_nguyen(N);
     const vector<uint32_t> cac_so_nt = sang_so_nguyen_to_co_so(can_n);
 
@@ -75,6 +82,9 @@ uint64_t sang_co_ban_song_song(uint64_t N, int so_luong_thread) {
     unsigned char* const mang = la_hop_so.get();
 
     const uint64_t tong = N - 1;  // số phần tử trong [2, ..., N]
+    const double init_s = dong_ho.seconds();
+
+    dong_ho.reset();
     uint64_t dem = 0;
 
      #pragma omp parallel num_threads(chon_so_thread(so_luong_thread)) reduction(+:dem)
@@ -104,6 +114,9 @@ uint64_t sang_co_ban_song_song(uint64_t N, int so_luong_thread) {
             dem += dem_rieng;
         }
     }
+    const double comp_s = dong_ho.seconds();
+    if (t_init) *t_init = init_s;
+    if (t_compute) *t_compute = comp_s;
     return dem;
 }
 
@@ -136,10 +149,20 @@ static uint64_t sang_mot_doan(uint64_t thap, uint64_t cao,
 }
 
 uint64_t sang_phan_doan_song_song(uint64_t N, uint64_t byte_moi_doan,
-                                  int so_luong_thread, LichOmp lich) {
-    if (N < 2) return 0;
-    if (N < 3) return 1;  // chỉ có số 2
+                                  int so_luong_thread, LichOmp lich,
+                                  double* t_init, double* t_compute) {
+    if (N < 2) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return 0;
+    }
+    if (N < 3) {
+        if (t_init) *t_init = 0.0;
+        if (t_compute) *t_compute = 0.0;
+        return 1;  // chỉ có số 2
+    }
 
+    Timer dong_ho;
     const uint64_t can_n = can_bac_hai_nguyen(N);
     const vector<uint32_t> cac_so_nt = sang_so_nguyen_to_co_so(can_n);  // chỉ đọc trong vùng song song
 
@@ -154,7 +177,9 @@ uint64_t sang_phan_doan_song_song(uint64_t N, uint64_t byte_moi_doan,
     if (lich.kieu == KieuLich::Dynamic) kieu_omp = omp_sched_dynamic;
     else if (lich.kieu == KieuLich::Guided) kieu_omp = omp_sched_guided;
     omp_set_schedule(kieu_omp, lich.chunk);
+    const double init_s = dong_ho.seconds();
 
+    dong_ho.reset();
     uint64_t dem = 1;  // số nguyên tố 2
 
     #pragma omp parallel num_threads(chon_so_thread(so_luong_thread))
@@ -169,5 +194,8 @@ uint64_t sang_phan_doan_song_song(uint64_t N, uint64_t byte_moi_doan,
             dem += sang_mot_doan(thap, cao, cac_so_nt, khoi.data());
         }
     }
+    const double comp_s = dong_ho.seconds();
+    if (t_init) *t_init = init_s;
+    if (t_compute) *t_compute = comp_s;
     return dem;
 }

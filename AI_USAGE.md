@@ -166,5 +166,17 @@
 - Kiểm chứng: bash scripts/build.sh và ctest --test-dir build --output-on-failure trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) đạt 100% tests passed (2/2: test_sieve 8.68s, test_dot 0.05s)
 - Commit/issue liên quan: feat/sieve-par
 
+### 15
+- Thời gian: 12/12/2026
+- Người sử dụng: Vo Xuan Tung
+- Công cụ/mô hình: Antigravity (Gemini)
+- Mục đích: Rà soát nội dung slide LaTeX Beamer của nhóm và cài đặt bộ đo thời gian tách t_init/t_compute/t_total kèm warm-up và xuất CSV chuẩn cho Issue #9 (feat/sieve-bench)
+- Prompt hoặc tóm tắt prompt: Gửi nội dung slide LaTeX nhờ kiểm tra độ chính xác và các mục còn thiếu; sau đó đề nghị triển khai Issue #9 (đo riêng t_init, t_compute, t_total, chạy 1 lần warm-up, xuất CSV chuẩn algo,N,segment,schedule,threads,run,t_init,t_compute,t_total,count)
+- Kết quả: Rà soát các mục TODO đã có số liệu thật trên slide (cache 48 KB / 1.25 MB, OpenMP 4.5, kết quả ctest MSYS2); bổ sung 2 tham số mặc định t_init/t_compute cho sang_co_ban, sang_phan_doan, sang_co_ban_song_song, sang_phan_doan_song_song và nâng cấp src/sieve/sieve_main.cpp hỗ trợ warm-up, kiểm tra nhất quán count và xuất 10 cột CSV
+- Phần đã sử dụng: Toàn bộ chỉnh sửa trên sieve_seq.hpp/.cpp, sieve_par.hpp/.cpp, sieve_main.cpp và nhận xét rà soát slide
+- Chỉnh sửa của nhóm: Tạo nhánh feat/sieve-bench, tự biên dịch, chạy benchmark thực tế trên N = 10^7 với s0, s1, p2 (5 lần chạy) và kiểm tra ctest trên MSYS2 UCRT64
+- Kiểm chứng: Trên MSYS2 UCRT64 (Windows 11, g++ 14.2.0) với N = 10^7, cả s0 (~0.063s), s1 (~0.0040s), p2 4 threads (~0.0019s) đều in đúng 10 cột CSV và count = 664579; ctest pass 100% (2/2)
+- Commit/issue liên quan: feat/sieve-bench
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
