@@ -2,8 +2,8 @@
 
 | STT | Tên thành viên | MSSV | Nhiệm vụ đảm nhiệm |
 |---|---|---|---|
-| 1 | Hà Văn Dương | 20237319 | - Dựng khung dự án và cấu hình CMake.<br>- Cài đặt sàng cơ bản và sàng phân đoạn tuần tự (S0, S1).<br>- Phân tích số liệu và vẽ biểu đồ phần sàng.<br>- Cài đặt bản song song, kiểm thử, thực nghiệm và viết báo cáo phần tích vô hướng (Phụ lục A). |
-| 2 | Võ Xuân Tùng | 20237402 | - Cài đặt các bản sàng song song bằng OpenMP (P1, P2, P3).<br>- Viết script, kiểm thử và chạy thực nghiệm phần sàng.<br>- Viết báo cáo phần sàng (Chương 1 đến 7).<br>- Cài đặt bản tuần tự của tích vô hướng. |
+| 1 | Hà Văn Dương | 20237319 | Dựng khung dự án và cấu hình CMake. Cài đặt sàng cơ bản và sàng phân đoạn tuần tự (S0, S1). Phân tích số liệu và vẽ biểu đồ phần sàng. Cài đặt bản song song, kiểm thử, thực nghiệm và viết báo cáo phần tích vô hướng (Phụ lục A). |
+| 2 | Võ Xuân Tùng | 20237402 | Cài đặt các bản sàng song song bằng OpenMP (P1, P2, P3). Viết script, kiểm thử và chạy thực nghiệm phần sàng. Viết báo cáo phần sàng (Chương 1 đến 7). Cài đặt bản tuần tự của tích vô hướng. |
 
 ## Tổng quan công việc
 
