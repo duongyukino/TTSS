@@ -1,9 +1,9 @@
 # Đóng góp của từng thành viên
 
-| Thành viên | GitHub | Phần phụ trách | Ghi chú |
+| STT | Tên thành viên | MSSV | Nhiệm vụ đảm nhiệm |
 |---|---|---|---|
-| Ha Van Duong | @duongyukino | Khung repo, CMake, sàng tuần tự, D1-D3 của tích vô hướng, `dot_bench`, script/biểu đồ D2 và speedup, dữ liệu M4, README | Mã được kiểm tra bằng CTest trên macOS |
-| Vo Xuan Tung | @XuanTung21 | Sàng cơ sở và các bản OpenMP, bản tuần tự D0/test tích vô hướng, script thí nghiệm, phân tích CSV, biểu đồ sàng, môi trường Windows và dữ liệu i5 | Mã được kiểm tra bằng CTest trên Windows/MSYS2 |
+| 1 | Hà Văn Dương | 20237319 | Dựng khung dự án và cấu hình CMake. Cài đặt, kiểm thử sàng tuần tự (S0, S1). Cài đặt, kiểm thử tích vô hướng song song (D1--D3). Thực nghiệm, vẽ biểu đồ và viết báo cáo phần tích vô hướng (Phụ lục A). |
+| 2 | Võ Xuân Tùng | 20237402 | Cài đặt, kiểm thử sàng song song bằng OpenMP (P1--P3). Cài đặt, kiểm thử tích vô hướng tuần tự (D0). Thực nghiệm, vẽ biểu đồ và viết báo cáo phần sàng (Chương 1 đến 7). |
 
 ## Tổng quan công việc
 
