@@ -201,6 +201,89 @@
 - Chỉnh sửa của nhóm: Tự triển khai và tích hợp scripts/analyze.py, scripts/plot.py, chạy tạo bảng tổng hợp và 4 cặp biểu đồ PDF/PNG; tự đánh giá chất lượng biểu đồ để phát hiện 5 vấn đề kỹ thuật và lỗi trùng run; trực tiếp chạy lại bộ đo xen kẽ trên Windows i5-1135G7
 - Kiểm chứng: Chạy python scripts/analyze.py --self-test (pass toàn bộ công thức), đối chiếu trực tiếp kết quả trong results/summary/sieve_win-i5_summary.csv và kiểm tra 8 file biểu đồ PDF/PNG trong results/figures/; xác nhận bản đo xen kẽ loại bỏ hiện tượng nhảy 21 ms ở dynamic:1 và dynamic:16
 - Commit/issue liên quan: Issue #17, Issue #18, Issue #19 (feat/sieve-scripts)
+### 18
+- Thời gian: 26/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Rà soát và giải thích code sàng tuần tự S0, S1 (sieve_seq.cpp) và file tests/test_sieve.cpp
+- Prompt hoặc tóm tắt prompt: Dán code sang_co_ban và sang_phan_doan nhờ rà lỗi; hỏi giải thích từng dòng, ý nghĩa vector<uint32_t> và vector<unsigned char>, cách in danh sách số nguyên tố sau khi sàng; dán test_sieve.cpp hỏi nội dung từng nhóm test
+- Kết quả: Nhận xét logic đúng ở các trường hợp biên; gợi ý thiếu #include <cstdint>, nguy cơ tràn i * i khi N rất lớn, cách lưu sẵn vị trí bắt đầu của từng nguyên tố để tránh phép % ở mỗi đoạn; giải thích chi tiết từng dòng kèm ví dụ chạy tay N = 30; mẫu thêm tham số tùy chọn ds_nt để in danh sách nguyên tố
+- Phần đã sử dụng: [điền: gợi ý nào đã áp dụng vào code, gợi ý nào không]
+- Chỉnh sửa của nhóm: [điền]
+- Kiểm chứng: Đối chiếu ví dụ N = 30 với π(30) = 10; code vẫn được kiểm bằng bộ test π(N) chuẩn trong tests/test_sieve.cpp [điền: kết quả ctest sau khi áp dụng gợi ý, nếu có]
+- Commit/issue liên quan: [điền, nếu có thay đổi code]
+
+### 19
+- Thời gian: 26/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Đánh giá slide của nhóm, soạn kịch bản thuyết trình, giải thích thuật ngữ, phân biệt kiểm thử và thực nghiệm
+- Prompt hoặc tóm tắt prompt: Gửi file PDF slide nhờ đánh giá; xin kịch bản thuyết trình theo từng slide; hỏi ý nghĩa các thuật ngữ (static, segment, dynamic, cache, speedup, PCAM...); hỏi sự khác nhau giữa phần kiểm thử và phần thực nghiệm
+- Kết quả: Danh sách điểm cần sửa (bảng số liệu segment thiếu 3 hàng, giải thích speedup siêu tuyến tính của P1 ở N = 10^7, điểm 64 KiB chậm hơn 48 KiB và 1 MiB, lỗi chính tả "cớ", thiếu slide hạn chế và hướng phát triển); kịch bản thuyết trình chia theo hai người; bảng thuật ngữ; bảng so sánh kiểm thử và thực nghiệm
+- Phần đã sử dụng: [điền: những điểm đã sửa trong slide, phần kịch bản đã dùng]
+- Chỉnh sửa của nhóm: Số liệu trong slide do nhóm tự đo (results/sieve/raw/sieve_win-i5_20261212_165227.csv); AI không đo hay sửa số liệu. [điền: các nhận xét của AI mà nhóm không áp dụng và lý do]
+- Kiểm chứng: Đối chiếu từng nhận xét của AI với số liệu thật trong slide và file CSV tổng hợp [điền: những nhận xét đã đối chiếu]
+- Commit/issue liên quan: [điền, nếu có]
+
+### 20
+- Thời gian: 26/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Cài đặt tích vô hướng song song D1, D2, D3 theo Issue #12 (nhánh feat/dot-par), hỗ trợ --algo và --threads trong dot_bench
+- Prompt hoặc tóm tắt prompt: Gửi ảnh Issue #12, cây thư mục src/ và tests/, nội dung dot_main.cpp, args.hpp, dot_seq.hpp, tests/test_dot.cpp, CMakeLists.txt; nhờ viết code và ghép vào repo
+- Kết quả: src/dot/par/dot_par.hpp và dot_par.cpp (D1 reduction; D2 partial[t] có và không padding; D3 schedule static/dynamic và simd); dot_main.cpp mới đọc --algo dạng seq|d1|d2|d2pad|d3:<static|dynamic>[:chunk][:simd]; mở rộng tests/test_dot.cpp với kịch bản 6 (so khớp dot_seq, sai số 1e-9, 19 biến thể, n biên, 1 đến 8 thread), 7 (đáp án 2n) và 8 (chạy lặp ra soát race); CMakeLists.txt tách thư viện dot_seq và dot_par
+- Phần đã sử dụng: Toàn bộ dot_par.hpp/.cpp, dot_main.cpp, phần test song song bổ sung vào test_dot.cpp (giữ nguyên các kịch bản 1 đến 5 do Vo Xuan Tung viết), CMakeLists.txt. Không sửa dot_seq.hpp/.cpp và args.hpp
+- Chỉnh sửa của nhóm: Tự tạo file, tự build, tự chạy; thay đổi cách mã hóa tùy chọn D3 vào chuỗi --algo vì parse_args đọc theo cặp khóa-giá trị [điền: nếu nhóm sửa thêm gì khác]
+- Kiểm chứng: AI tự build và chạy test trên máy 1 nhân trong môi trường của AI (ctest pass); ThreadSanitizer cho kết quả chưa kết luận (báo race ở reduction, nhiều khả năng báo nhầm do libgomp, chưa xác minh, chạy quá thời gian cho phép). Nhóm tự build bằng CMake trên macOS và chạy dot_bench với d1 ở 4 thread, d2 và d2pad ở 1, 2, 4, 8 thread, sai số tương đối bằng 0 ở mọi lượt đo [điền: kết quả ctest trên máy nhóm; bạn cùng nhóm đã review PR chưa]
+- Commit/issue liên quan: 4c72c47, Issue #12 (feat/dot-par) [điền: số PR]
+
+### 21
+- Thời gian: 26/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Sửa D2 để quan sát được false sharing và diễn giải số liệu đo của bài tích vô hướng
+- Prompt hoặc tóm tắt prompt: Gửi kết quả chạy dot_bench với d1, d2, d2pad (4 thread, N = 5·10^7) nhận thấy d2 ngang d2pad; sau khi nhận bản sửa, gửi tiếp kết quả d2 và d2pad ở 1, 2, 4, 8 thread nhờ diễn giải
+- Kết quả: Chẩn đoán bản D2 ban đầu không lộ false sharing vì -O3 giữ tổng trong thanh ghi, padding 64 byte không đủ cho cache line 128 byte của Apple Silicon và bài toán nghẽn băng thông bộ nhớ; bản sửa dot_par.cpp ghi qua con trỏ volatile và alignas(128); bảng diễn giải: d2 chậm hơn d2pad 4,1% (2 thread), 2,5% (4 thread), 12,4% (8 thread), ngang nhau ở 1 thread; đoạn kết luận mẫu cho phần D2
+- Phần đã sử dụng: Bản dot_par.cpp đã sửa; bảng so sánh và tính speedup/efficiency từ số liệu nhóm gửi
+- Chỉnh sửa của nhóm: Tự chạy lại toàn bộ phép đo trên máy macOS sau khi sửa code
+- Kiểm chứng: Số liệu 1, 2, 4, 8 thread do nhóm đo trực tiếp (median của 5 lần chạy, kết quả đúng 10^8). Phần giải thích vì sao hiệu ứng nhỏ (độ trễ phụ thuộc của volatile, kiến trúc cache) là giả thuyết của AI, nhóm chưa kiểm chứng bằng công cụ đo cache và đã ghi rõ trong báo cáo
+- Commit/issue liên quan: 740ca78 (phần biểu đồ và kết quả M4 do nhóm tự làm), Issue #12 (feat/dot-par)
+
+### 22
+- Thời gian: 26/12/2026 và 28/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Hướng dẫn thao tác Git: tạo file, commit, push, gộp nhánh feat/dot-par vào main và xóa nhánh
+- Prompt hoặc tóm tắt prompt: Hỏi lệnh tạo file mới, lệnh push lên GitHub, cách gộp và xóa nhánh; dán lại lỗi và kết quả git log/git remote -v khi gặp sự cố
+- Kết quả: Các lệnh git; giải thích lỗi "no such file or directory" khi git rm xóa .gitkeep làm mất thư mục rỗng; cách gộp bằng Pull Request trên GitHub vì máy chưa cài gh
+- Phần đã sử dụng: Các lệnh git và quy trình gộp qua Pull Request
+- Chỉnh sửa của nhóm: Tự thao tác, tự gộp và xóa nhánh feat/dot-par [điền: PR số mấy, ai approve]
+- Kiểm chứng: git log cho thấy các commit feat/dot-par nằm trong main; git branch -a chỉ còn main [điền: kết quả ctest trên main sau khi gộp]
+- Commit/issue liên quan: Issue #12, [điền: số PR]
+
+### 23
+- Thời gian: 28/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Soạn và sửa báo cáo LaTeX môn Tính toán song song, gồm bìa, phần đầu và Phụ lục A (tích vô hướng)
+- Prompt hoặc tóm tắt prompt: Dán main.tex của mẫu báo cáo môn khác nhờ chuyển sang môn Tính toán song song; gửi ảnh cây thư mục và bìa nhờ chỉnh vị trí hai logo; dán bia.tex và Phan_dau.tex nhờ sửa; hỏi cấu trúc chương và vị trí đặt phần tích vô hướng; nhờ viết mã LaTeX Phụ lục A; dán ảnh lỗi biên dịch; hỏi cách đẩy section sang trang mới
+- Kết quả: main.tex (đổi học phần, đề tài, giảng viên, thành viên, thêm gói listings); bia.tex (logo căn giữa dưới đường kẻ ngang); Phan_dau.tex (sửa lỗi chính tả, bảng phân công dạng danh sách); Phụ lục.tex với các mục A.1 đến A.5, hai hình vẽ bằng TikZ, hai khung chờ ảnh và bảng có ô số liệu để điền; gợi ý cấu trúc 7 chương theo slide; cách dùng \Needspace
+- Phần đã sử dụng: main.tex, bia.tex, Phan_dau.tex, Phụ lục.tex [điền: các chương 1 đến 7 do ai viết và có dùng AI không]
+- Chỉnh sửa của nhóm: Tự điền số liệu, chèn ảnh, thay các ô đỏ trong Phụ lục A bằng số đo thật trên máy macOS; tự kiểm tra mã học phần MI4364 và bảng phân công; tự quyết định giữ phần tích vô hướng ở phụ lục theo yêu cầu giao cho nhóm
+- Kiểm chứng: Biên dịch trên Overleaf; lỗi Misplaced \noalign và Extra alignment tab ở bảng trong Phan_dau.tex do AI dùng \raggedright thiếu \arraybackslash đã được phát hiện khi biên dịch và sửa lại. Các con số trong Phụ lục A đối chiếu với kết quả dot_bench của nhóm
+- Commit/issue liên quan: [điền, nếu báo cáo được lưu trong repo]
+
+### 24
+- Thời gian: 28/12/2026
+- Người sử dụng: Ha Van Duong
+- Công cụ/mô hình: Claude (Anthropic)
+- Mục đích: Soạn các mục nhật ký 18 đến 24 của file AI_USAGE.md cho phần tích vô hướng, báo cáo và tài liệu
+- Prompt hoặc tóm tắt prompt: Nhờ viết nội dung AI usage log; sau đó dán file AI_USAGE.md hiện có để viết lại đúng khuôn
+- Kết quả: Các mục 18 đến 24 theo khuôn của file, kèm các chỗ [điền] cho thông tin AI không biết
+- Phần đã sử dụng: [điền]
+- Chỉnh sửa của nhóm: Tự điền các chỗ [điền] theo thực tế và xóa những ý không đúng
+- Kiểm chứng: Đối chiếu từng mục với lịch sử trò chuyện, git log và PR trên GitHub
+- Commit/issue liên quan: [điền]
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
