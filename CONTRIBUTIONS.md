@@ -2,7 +2,27 @@
 
 | Thành viên | GitHub | Phần phụ trách | Ghi chú |
 |---|---|---|---|
-| Ha Van Duong | @duongyukino | Khung repo, CMake, segmented tuần tự, phân tích/biểu đồ | |
-| Vo Xuan Tung | @XuanTung21 | Sàng cơ sở, bản OpenMP, script thí nghiệm, environment.md | |
+| Ha Van Duong | @duongyukino | Khung repo, CMake, sàng tuần tự, D1-D3 của tích vô hướng, `dot_bench`, script/biểu đồ D2 và speedup, dữ liệu M4, README | Mã được kiểm tra bằng CTest trên macOS |
+| Vo Xuan Tung | @XuanTung21 | Sàng cơ sở và các bản OpenMP, bản tuần tự D0/test tích vô hướng, script thí nghiệm, phân tích CSV, biểu đồ sàng, môi trường Windows và dữ liệu i5 | Mã được kiểm tra bằng CTest trên Windows/MSYS2 |
 
-(Cập nhật dần theo tiến độ.)
+## Tổng quan công việc
+
+### Sàng số nguyên tố phân đoạn
+
+- Hai thành viên cùng triển khai và kiểm thử các bản tuần tự và song song.
+- Dữ liệu thí nghiệm, script đo/analyze/plot và biểu đồ được lưu trong repo để tái lập thí nghiệm.
+
+### Tích vô hướng của hai vector
+
+- D0: bản tuần tự dùng làm mốc.
+- D1: `parallel for` với `reduction`.
+- D2: tổng riêng, có và không có padding để quan sát false sharing.
+- D3: static/dynamic, tùy chọn chunk và `simd`.
+- Dữ liệu M4, script vẽ và biểu đồ PNG/PDF được lưu trong `results/dot/`, `results/summary/` và `report/figures/`.
+
+## Quy tắc xác nhận
+
+- Không push trực tiếp vào `main`.
+- Thay đổi được tạo trên nhánh riêng, gửi PR và được thành viên còn lại review.
+- Người tạo PR không tự merge PR của chính mình.
+- Commit và báo cáo thí nghiệm cần ghi rõ máy, compiler, cờ tối ưu và kết quả kiểm thử.
