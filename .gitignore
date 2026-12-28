@@ -71,3 +71,4 @@ data/large/
 *.o
 *.exe
 .DS_Store
+.vscode/
