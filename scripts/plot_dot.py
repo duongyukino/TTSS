@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,20 +98,22 @@ def plot_speedup(rows):
     fig, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
     ax.plot(threads, threads, color="#777777", linestyle="--",
             linewidth=1.5, label="Lý tưởng")
-    for algo, color, marker, label in (
-        ("d1", BLUE, "o", "D1 reduction"),
-        ("d3:static", ORANGE, "s", "D3 static"),
-        ("d3:dynamic:4096", AQUA, "^", "D3 dynamic, chunk 4096"),
-        ("d3:dynamic:4096:simd", PURPLE, "D", "D3 dynamic, SIMD"),
+    for algo, color, marker, linestyle, linewidth, label in (
+        ("d1", BLUE, "o", "-", 3.0, "D1 reduction"),
+        ("d3:static", ORANGE, "s", "--", 2.2, "D3 static"),
+        ("d3:dynamic:4096", AQUA, "^", "-.", 2.2, "D3 dynamic, chunk 4096"),
+        ("d3:dynamic:4096:simd", PURPLE, "D", "-", 2.2, "D3 dynamic, SIMD"),
     ):
         values = [float(get(rows, algo, t)["speedup"]) for t in threads]
         ax.plot(threads, values, color=color, marker=marker,
-                linewidth=2, markersize=7, label=label)
+                linestyle=linestyle, linewidth=linewidth, markersize=8,
+                markeredgecolor="white", markeredgewidth=0.7, label=label)
     ax.set_xticks(threads)
+    ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.set_xlabel("Số thread")
     ax.set_ylabel("Speedup so với D0")
     ax.set_title("Speedup của D1 và D3, N = 5 x 10^7")
-    ax.set_ylim(bottom=0)
+    ax.set_ylim(bottom=0, top=5.5)
     ax.legend(frameon=True, facecolor="white", edgecolor="none")
     save(fig, "dot_speedup")
 
